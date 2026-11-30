@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anshdixit54-beep.github.io/ansh-dixit-portfolio/sitemap.xml
