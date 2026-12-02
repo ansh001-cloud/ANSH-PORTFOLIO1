@@ -409,7 +409,7 @@ tr.tp:hover{background:var(--card)}
 <!-- ===== end LAB + CONNECT ===== -->
 
 <section id="resume"><h2 class="rv">My <span class="grad">resume</span>, live</h2><p class="sub rv">Watch it write itself. Tap any role or project for the full detail, or save it as a PDF.</p>
-<div class="rbar"><button class="btn p" id="rp">Replay animation ↺</button><button class="btn" id="rpdf">Save as PDF ⤓</button></div>
+<div class="rbar"><button class="btn p" id="rp">Replay animation ↺</button><a class="btn" href="Ansh-Dixit-Resume.pdf" download>Download resume PDF ⤓</a></div>
 <div id="sheet"><div class="scan"></div></div></section>
 <section class="cta" id="contact"><h2 class="rv">Let's build something <span class="grad">remarkable</span></h2>
 <p class="sub rv" style="margin:12px auto 28px">Open to Software Engineer, AI Evaluation and team-lead roles. Pick any way to reach me.</p>
@@ -552,7 +552,7 @@ const ALL=RS.flatMap(x=>x[1]).filter(r=>r[0]=='rb');
 $$('#sheet .rb').forEach((e,i)=>{e.onclick=()=>OM(ALL[i][2]||'Resume',ALL[i][1],`<ul>${ALL[i][3].map(b=>`<li>${b}</li>`).join('')}</ul>`)});
 function play(){sh.classList.remove('go');void sh.offsetWidth;$$('#sheet .rl').forEach((e,i)=>e.style.animationDelay=(i*.09)+'s');sh.classList.add('go')}
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){play();o.disconnect()}},{threshold:.2}).observe(sh);
-$('#rp').onclick=play;$('#rpdf').onclick=()=>{sh.classList.add('go');try{print()}catch(e){toast('Use your browser menu → Print → Save as PDF')}};
+$('#rp').onclick=play;
 sh.onmousemove=e=>{const r=sh.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sh.style.transform=`perspective(1200px) rotateY(${x*4}deg) rotateX(${-y*4}deg)`};sh.onmouseleave=()=>sh.style.transform='';
 </script><!-- ===== LAB features: styles, overlays, logic (test build) ===== -->
 <style>
